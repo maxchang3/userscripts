@@ -10,12 +10,14 @@
 // @grant        GM_setValue
 // @grant        GM_getValue
 // @grant        GM.xmlHttpRequest
+// @grant        GM_xmlhttpRequest
 // @grant        unsafeWindow
 // @require      https://update.greasyfork.org/scripts/400945/1055319/libBilibiliToken.js
 // @require      https://fastly.jsdelivr.net/npm/gm-extra@0.0.1
 // @run-at       document-idle
 // @license      MIT
 // ==/UserScript==
+
 /// <reference path="./types/global.d.ts" />
 // @ts-check
 /**
