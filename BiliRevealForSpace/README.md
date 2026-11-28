@@ -1,3 +1,6 @@
+> [!WARNING]
+> 此脚本已经重构，目前在 [BiliRevealForSpace](https://github.com/maxchang3/BiliRevealForSpace) 中维护。
+
 <p align="center">
   <img width="300" src="https://github.com/user-attachments/assets/98e82a51-d85d-49cf-aed8-01ba1d8fb383">
 </p>
