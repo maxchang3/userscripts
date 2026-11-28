@@ -17,7 +17,7 @@
 
 console.log('script loaded', performance.now())
 ;(() => {
-    const STYLE_CSS = `
+  const STYLE_CSS = `
     /** 信息流初始样式（过渡用） */
     #mfContainer:not(:has(.search-area)), /** 旧版本容器不包含搜索区域 */
     #exploreFeeds,
@@ -87,77 +87,77 @@ console.log('script loaded', performance.now())
     }
   `
 
-    /** @type {HTMLStyleElement | null} */
-    let styleNode = null
+  /** @type {HTMLStyleElement | null} */
+  let styleNode = null
 
-    function injectStyles() {
-        if (styleNode) return
-        const node = GM_addStyle(STYLE_CSS)
-        styleNode = node
-    }
+  function injectStyles() {
+    if (styleNode) return
+    const node = GM_addStyle(STYLE_CSS)
+    styleNode = node
+  }
 
-    function removeStyles() {
-        if (!styleNode) return
-        styleNode.remove()
-        styleNode = null
-    }
+  function removeStyles() {
+    if (!styleNode) return
+    styleNode.remove()
+    styleNode = null
+  }
 
-    /**
-     * @param {string} pathname
-     */
-    function isExploreRoute(pathname) {
-        return pathname === '/explore' && !pathname.endsWith('/')
-    }
+  /**
+   * @param {string} pathname
+   */
+  function isExploreRoute(pathname) {
+    return pathname === '/explore' && !pathname.endsWith('/')
+  }
 
-    /**
-     * 根据当前 URL 应用或移除样式。
-     * @param {string} [pathname]
-     */
-    function applyStylesForRoute(pathname) {
-        const path = pathname || location.pathname
-        if (isExploreRoute(path)) {
-            injectStyles()
-        } else {
-            removeStyles()
-        }
-    }
-
-    // 优先使用 Navigation API
-    if ('navigation' in unsafeWindow) {
-        // @ts-ignore
-        unsafeWindow?.navigation?.addEventListener('navigate', (e) => {
-            applyStylesForRoute(new URL(e?.destination?.url)?.pathname)
-            console.log('[navigate]', {
-                url: e.destination?.url,
-                type: e.navigationType,
-                canTransition: e.canTransition,
-            })
-        })
+  /**
+   * 根据当前 URL 应用或移除样式。
+   * @param {string} [pathname]
+   */
+  function applyStylesForRoute(pathname) {
+    const path = pathname || location.pathname
+    if (isExploreRoute(path)) {
+      injectStyles()
     } else {
-        /**
-         * @param {'pushState'|'replaceState'} type
-         */
-        function proxyHistoryMethod(type) {
-            const original = history[type]
-            history[type] = new Proxy(original, {
-                apply(target, thisArg, argArray) {
-                    const ret = Reflect.apply(target, thisArg, argArray)
-                    unsafeWindow.dispatchEvent(new Event('urlchange'))
-                    return ret
-                },
-            })
-        }
+      removeStyles()
+    }
+  }
 
-        proxyHistoryMethod('pushState')
-        proxyHistoryMethod('replaceState')
-
-        // 兼容原生的后退/前进（popstate）事件
-        unsafeWindow.addEventListener('popstate', () => {
-            unsafeWindow.dispatchEvent(new Event('urlchange'))
-        })
-
-        unsafeWindow.addEventListener('urlchange', () => applyStylesForRoute())
+  // 优先使用 Navigation API
+  if ('navigation' in unsafeWindow) {
+    // @ts-ignore
+    unsafeWindow?.navigation?.addEventListener('navigate', (e) => {
+      applyStylesForRoute(new URL(e?.destination?.url)?.pathname)
+      console.log('[navigate]', {
+        url: e.destination?.url,
+        type: e.navigationType,
+        canTransition: e.canTransition,
+      })
+    })
+  } else {
+    /**
+     * @param {'pushState'|'replaceState'} type
+     */
+    function proxyHistoryMethod(type) {
+      const original = history[type]
+      history[type] = new Proxy(original, {
+        apply(target, thisArg, argArray) {
+          const ret = Reflect.apply(target, thisArg, argArray)
+          unsafeWindow.dispatchEvent(new Event('urlchange'))
+          return ret
+        },
+      })
     }
 
-    applyStylesForRoute()
+    proxyHistoryMethod('pushState')
+    proxyHistoryMethod('replaceState')
+
+    // 兼容原生的后退/前进（popstate）事件
+    unsafeWindow.addEventListener('popstate', () => {
+      unsafeWindow.dispatchEvent(new Event('urlchange'))
+    })
+
+    unsafeWindow.addEventListener('urlchange', () => applyStylesForRoute())
+  }
+
+  applyStylesForRoute()
 })()

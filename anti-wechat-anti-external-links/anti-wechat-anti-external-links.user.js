@@ -14,6 +14,6 @@ body { display: none !important; }
 `)
 
 document.addEventListener('DOMContentLoaded', () => {
-    const targetUrl = document.querySelector('.weui-msg__desc').innerText
-    window.location.href = targetUrl
+  const targetUrl = document.querySelector('.weui-msg__desc').innerText
+  window.location.href = targetUrl
 })

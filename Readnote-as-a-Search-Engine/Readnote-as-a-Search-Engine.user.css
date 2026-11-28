@@ -7,31 +7,31 @@
 @license      MIT
 ==/UserStyle== */
 @-moz-document regexp("^https://www\\.xiaohongshu\\.com/explore(?:\\?.*)?$") {
-	#mfContainer {
-		display: none;
-	}
-	.mask-paper {
-		background: none!important;
-		backdrop-filter: none!important;
-		min-height: 100vh;
-	}
-	.input-box {
-		top: 35%;
-		left: 55% !important;
-	}
-	.side-bar {
-		    z-index: 999;
-	}
-	@media screen and (max-width: 695px) {
-		.input-box {
-			width: 80% !important;
-			padding: 0 84px 0 16px !important;
-		}
-		.min-width-search-icon {
-			display: none !important
-		}
-		.input-button {
-			opacity: 1 !important;
-		}
-	}
+  #mfContainer {
+    display: none;
+  }
+  .mask-paper {
+    background: none !important;
+    backdrop-filter: none !important;
+    min-height: 100vh;
+  }
+  .input-box {
+    top: 35%;
+    left: 55% !important;
+  }
+  .side-bar {
+    z-index: 999;
+  }
+  @media screen and (max-width: 695px) {
+    .input-box {
+      width: 80% !important;
+      padding: 0 84px 0 16px !important;
+    }
+    .min-width-search-icon {
+      display: none !important;
+    }
+    .input-button {
+      opacity: 1 !important;
+    }
+  }
 }

@@ -8,8 +8,10 @@
 
 我编写的一些「**小型、功能单一**」的用户脚本，点击脚本名称查看详细介绍。
 
-|  | 脚本名称 | 脚本功能 | 安装 \| 备用 |
-| :----: | :---- | :---- | :----: |
+<!-- prettier-ignore-start -->
+
+| | 脚本名称 | 脚本功能 | 安装 \| 备用 |
+|:--:|:--|:--|:--:|
 | <img src="https://www.tampermonkey.net/favicon.ico" width="32px" /> | **[只用小红书搜索](Readnote-as-a-Search-Engine)** | 使用小红书网页版作为搜索引擎，隐藏主页的时间线，搜索框页面居中。RAASE™ (Rednote as a Search Engine) | [![GreasyFork](https://img.shields.io/badge/GreasyFork-安装-black)](https://greasyfork.org/scripts/544250) [![安装](https://img.shields.io/badge/UserCSS-安装-black)](https://raw.githubusercontent.com/maxchang3/userscripts/main/Readnote-as-a-Search-Engine/Readnote-as-a-Search-Engine.user.css) |
 | <img src="https://fe-video-qc.xhscdn.com/fe-platform/ed8fe781ce9e16c1bfac2cd962f0721edabe2e49.ico" width="32px" /> | **[只用小红书搜索 - JS 版](Readnote-as-a-Search-Engine-JS)** | 使用小红书网页版作为搜索引擎，隐藏主页的时间线，搜索框页面居中。RAASE™ (Rednote as a Search Engine) | [![GreasyFork](https://img.shields.io/badge/GreasyFork-安装-black)](https://greasyfork.org/scripts/552896) [![安装](https://img.shields.io/badge/GithubRaw-安装-black)](https://raw.githubusercontent.com/maxchang3/userscripts/main/Readnote-as-a-Search-Engine-JS/Readnote-as-a-Search-Engine.user.js) |
 | <img src="https://www.bilibili.com/favicon.ico" width="32px" /> | **[哔哩哔哩主页 IP 属地](BiliRevealForSpace)** | 在哔哩哔哩主页显示 IP 属地。仅支持显示个人主页。为了获得完整体验，建议配合 [哔哩哔哩网页版显示 IP 属地](https://greasyfork.org/scripts/466815) 使用。 | [![GreasyFork](https://img.shields.io/badge/GreasyFork-安装-black)](https://greasyfork.org/scripts/534807) [![安装](https://img.shields.io/badge/GithubRaw-安装-black)](https://raw.githubusercontent.com/maxchang3/userscripts/main/BiliRevealForSpace/BiliRevealForSpace.user.js) |
@@ -19,6 +21,8 @@
 | <img src="https://www.google.com/s2/favicons?sz=64&domain=greasyfork.org" width="32px" /> | **[Slash To Search](slash-to-search)** | Type Slash ('/') to focus on search input, customized for some websites only. | [![GreasyFork](https://img.shields.io/badge/GreasyFork-安装-black)](https://greasyfork.org/scripts/472986) [![安装](https://img.shields.io/badge/GithubRaw-安装-black)](https://raw.githubusercontent.com/maxchang3/userscripts/main/slash-to-search/slash-to-search.user.js) |
 | <img src="https://static.zhihu.com/heifetz/favicon.ico" width="32px" /> | **[知乎网页版深色模式](zhihu-dark-mode)** | 为知乎网页版提供深色模式适配与自动切换（由于知乎限制，自动切换时仍需手动刷新才能使所有组件生效）。 | [![安装](https://img.shields.io/badge/GithubRaw-安装-black)](https://raw.githubusercontent.com/maxchang3/userscripts/main/zhihu-dark-mode/zhihu-dark-mode.user.js) |
 | <img src="https://static.zhihu.com/heifetz/favicon.ico" width="32px" /> | **[~~知乎历史记录~~](zhihu-history)** | ~~给知乎添加历史记录~~ (已在 [zhihu-history](https://github.com/maxchang3/zhihu-history) 单独维护) | [![GreasyFork](https://img.shields.io/badge/GreasyFork-安装-black)](https://greasyfork.org/scripts/459852) [![安装](https://img.shields.io/badge/GithubRaw-安装-black)](https://raw.githubusercontent.com/maxchang3/userscripts/main/zhihu-history/zhihu-histtory.user.js) |
+
+<!-- prettier-ignore-end -->
 
 ## 协议
 
