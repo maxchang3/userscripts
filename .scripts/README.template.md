@@ -14,6 +14,8 @@
 |:--:|:--|:--|:--:|
 <!-- INJECT_ENTRY_POINT -->
 
+<!-- prettier-ignore-end -->
+
 ## 协议
 
 [MIT](./LICENSE)

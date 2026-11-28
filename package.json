@@ -1,17 +1,18 @@
 {
-  "private": true,
-  "type": "module",
   "name": "@maxchang/userscripts",
   "version": "0.0.1",
-  "author": "maxchang3",
+  "private": true,
   "license": "MIT",
+  "author": "maxchang3",
+  "type": "module",
   "scripts": {
-    "lint": "biome check",
-    "lint:fix": "biome check --write ."
+    "lint": "vp check",
+    "lint:fix": "vp check --write .",
+    "prepare": "vp config"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
-    "@maxchang/biome-config": "^0.0.4",
-    "@types/tampermonkey": "^5.0.4"
+    "@types/node": "^24.19.4",
+    "@types/tampermonkey": "^5.5.0",
+    "vite-plus": "catalog:"
   }
 }

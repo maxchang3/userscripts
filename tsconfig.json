@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "module": "Preserve",
+    "moduleDetection": "force",
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2022",
+    "types": ["tampermonkey"]
+  }
+}
