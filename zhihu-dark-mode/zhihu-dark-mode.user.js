@@ -43,10 +43,8 @@ const setTheme = (theme) => {
     document.querySelector('.AppHeader')?.classList.remove('css-vuzuz7')
     document.querySelector('.AppHeader-inner')?.classList.remove('css-ellrqg')
   }
-  fetch('/?theme=' + theme)
+  fetch('/?theme=' + theme).catch((error) => console.error('保存知乎主题失败', error))
 }
-
-const toggleTheme = () => setTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark')
 
 const setupTheme = () => {
   const theme = themeQuery ?? getSystemTheme()

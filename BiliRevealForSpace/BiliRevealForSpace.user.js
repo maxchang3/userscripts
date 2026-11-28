@@ -24,8 +24,8 @@
  * @typedef {'log' | 'error'} LogLevel
  */
 
-// biome-ignore format: keep type annotation
-const logger = /*** @returns {Record<LogLevel, (...args: unknown[]) => void>} */ (() => {
+/** @type {Record<LogLevel, (...args: unknown[]) => void>} */
+const logger = (() => {
   const { name: scriptname, version: scriptversion } = GM_info.script
   /**
    * @param {LogLevel} logMethod
@@ -168,10 +168,8 @@ const requireAccessKey = async () => {
       `[${GM_info.script.name}] 未获取 Access Key，需要获取才能正常使用\n\n` +
       '首次获取可能会导致账号下线，需要登录后再次获取\n' +
       '是否立即获取？'
-    if (confirm(confirmMessage)) {
-      acquireAccessKey().then((success) => {
-        if (success) window.location.reload()
-      })
+    if (confirm(confirmMessage) && (await acquireAccessKey())) {
+      window.location.reload()
     }
   }
 }
@@ -183,17 +181,20 @@ const injectLocation = (
 ) => {
   const locationEl = document.createElement('div')
 
-  Object.assign(locationEl.style, {
-    color: '#fff',
-    fontSize: '10px',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    borderRadius: '4px',
-    padding: '.4em',
-    marginLeft: '.4em',
-    verticalAlign: 'middle',
-    display: 'inline-block',
-    ...overrideStyle,
-  })
+  Object.assign(
+    locationEl.style,
+    {
+      color: '#fff',
+      fontSize: '10px',
+      backgroundColor: 'rgba(0, 0, 0, 0.5)',
+      borderRadius: '4px',
+      padding: '.4em',
+      marginLeft: '.4em',
+      verticalAlign: 'middle',
+      display: 'inline-block',
+    },
+    overrideStyle,
+  )
 
   locationEl.className = 'location'
   locationEl.innerText = location
@@ -206,15 +207,17 @@ if (hasToken)
     accessKey.substring(0, 4) + '****' + accessKey.substring(accessKey.length - 4),
   )
 
-GM.registerMenuCommand(
-  `${hasToken ? '【✅ 已获取】' : '【❌ 未获取】'}获取 Access Key`,
-  async () => {
-    await acquireAccessKey()
-  },
-)
+Promise.resolve(
+  GM.registerMenuCommand(
+    `${hasToken ? '【✅ 已获取】' : '【❌ 未获取】'}获取 Access Key`,
+    async () => {
+      await acquireAccessKey()
+    },
+  ),
+).catch((error) => logger.error('注册菜单失败', error))
 const main = async () => {
   if (!hasToken) {
-    requireAccessKey()
+    await requireAccessKey()
     return
   }
   const biliMainHeader = await GmExtra.querySelector(document.body, '#biliMainHeader')
@@ -270,4 +273,4 @@ const main = async () => {
   )
 }
 
-main()
+main().catch((error) => logger.error('脚本执行失败', error))

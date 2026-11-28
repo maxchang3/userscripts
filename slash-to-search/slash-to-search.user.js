@@ -110,4 +110,4 @@ const main = async () => {
   addSlashEvent(searchElement)
 }
 
-main()
+main().catch((error) => console.error(error))

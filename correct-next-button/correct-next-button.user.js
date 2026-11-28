@@ -164,7 +164,7 @@ const observeVueInstance = () => {
   observer.observe(appContainer, { childList: true, subtree: true })
 }
 const registerMenuCommands = () => {
-  Object.entries(type).forEach(([key, value]) => {
+  Object.values(type).forEach((value) => {
     const status = GM_getValue(value)
     const statusText = status ? '✅ 开启' : '❌ 关闭'
     const typeMap = {

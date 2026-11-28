@@ -123,14 +123,14 @@ console.log('script loaded', performance.now())
   }
 
   // 优先使用 Navigation API
-  if ('navigation' in unsafeWindow) {
-    // @ts-ignore
-    unsafeWindow?.navigation?.addEventListener('navigate', (e) => {
-      applyStylesForRoute(new URL(e?.destination?.url)?.pathname)
+  const navigation = unsafeWindow.navigation
+  if (navigation) {
+    navigation.addEventListener('navigate', (e) => {
+      applyStylesForRoute(new URL(e.destination.url).pathname)
       console.log('[navigate]', {
-        url: e.destination?.url,
+        url: e.destination.url,
         type: e.navigationType,
-        canTransition: e.canTransition,
+        canIntercept: e.canIntercept,
       })
     })
   } else {

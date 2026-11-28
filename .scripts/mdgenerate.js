@@ -1,8 +1,9 @@
 // @ts-check
-import { readFile, readdir } from 'node:fs/promises'
-import { writeFile } from 'node:fs/promises'
+import { readFile, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import GreasyForkURLMap from './greasyfork.json' with { type: 'json' }
+import greasyforkUrls from './greasyfork.json' with { type: 'json' }
+
+const greasyforkUrlByDirectory = new Map(Object.entries(greasyforkUrls))
 
 /**
  * @typedef {{
@@ -28,12 +29,7 @@ function parseMetadata(text) {
   // Support both UserScript and UserStyle metadata blocks
   const userScriptBlockRegex = /\/\/ ==UserScript==([\s\S]*?)\/\/ ==\/UserScript==/
   const userStyleBlockRegex = /\/\* ==UserStyle==([\s\S]*?)==\/UserStyle== \*\//
-  let match = text.match(userScriptBlockRegex)
-  let isStyle = false
-  if (!match) {
-    match = text.match(userStyleBlockRegex)
-    isStyle = !!match
-  }
+  const match = text.match(userScriptBlockRegex) ?? text.match(userStyleBlockRegex)
 
   if (!match?.[1]) return { name: '', description: '', icon: '' }
 
@@ -112,13 +108,16 @@ async function parseUserScriptsFromDirectory(dirName) {
           metadata,
         })
       } catch (error) {
-        console.warn(`读取文件失败 ${path.join(dirName, file.name)}:`, error.message)
+        console.warn(
+          `读取文件失败 ${path.join(dirName, file.name)}:`,
+          error instanceof Error ? error.message : error,
+        )
       }
     }
 
     return userScripts
   } catch (error) {
-    console.warn(`读取目录失败 ${dirName}:`, error.message)
+    console.warn(`读取目录失败 ${dirName}:`, error instanceof Error ? error.message : error)
     return []
   }
 }
@@ -144,7 +143,7 @@ function generateTableRow(script) {
   const githubInstallBadge = `[![安装](https://img.shields.io/badge/${installBadgeLabel}-安装-black)](${installLink})`
 
   // 检查Greasy Fork URL
-  const greasyforkUrl = GreasyForkURLMap[dir]
+  const greasyforkUrl = greasyforkUrlByDirectory.get(dir)
   const greasyforkBadge = greasyforkUrl
     ? `[![GreasyFork](https://img.shields.io/badge/GreasyFork-安装-black)](${greasyforkUrl})`
     : ''
@@ -190,10 +189,10 @@ async function main() {
     await writeFile('README.md', readmeContent, 'utf-8')
     console.log('README.md 生成成功！')
   } catch (error) {
-    console.error('生成 README 时出错:', error.message)
+    console.error('生成 README 时出错:', error instanceof Error ? error.message : error)
     process.exit(1)
   }
 }
 
 // 运行主函数
-main()
+await main()
