@@ -2,7 +2,8 @@
 // @name         知乎强制经典布局
 // @icon         https://static.zhihu.com/heifetz/favicon.ico
 // @namespace    com.zhihu.classic
-// @version      0.0.5
+// @version      0.0.6
+// @license      MIT
 // @match        https://www.zhihu.com/*
 // @match        https://zhuanlan.zhihu.com/*
 // @run-at       document-start
