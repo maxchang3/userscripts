@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         知乎强制经典布局
-// @description 强制知乎网页版使用经典布局，恢复旧版浅色配色。
+// @description  强制知乎网页版使用经典布局，恢复旧版浅色配色。
 // @icon         https://static.zhihu.com/heifetz/favicon.ico
 // @namespace    com.zhihu.classic
 // @version      0.0.6
