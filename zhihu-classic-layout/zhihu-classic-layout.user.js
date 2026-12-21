@@ -3,7 +3,7 @@
 // @description  强制知乎网页版使用经典布局，恢复旧版浅色配色。
 // @icon         https://static.zhihu.com/heifetz/favicon.ico
 // @namespace    com.zhihu.classic
-// @version      0.0.6
+// @version      0.0.7
 // @license      MIT
 // @match        https://www.zhihu.com/*
 // @match        https://zhuanlan.zhihu.com/*
@@ -159,6 +159,10 @@
     ${ZHUANLAN_HEADER} .TopNavigationSearchBar { width:100%!important;flex:1 1 auto!important; }
     ${ZHUANLAN_HEADER} > div:first-of-type > div:nth-child(2) > div:first-child > div:last-child {
       flex:0 0 auto!important;width:auto!important;margin-left:0!important;justify-content:flex-end!important;
+    }
+    /* 下滑后第二个面板显示文章标题，取消新版居中偏移以免标题溢出屏幕。 */
+    ${ZHUANLAN_HEADER} > div:first-of-type > div:nth-child(2) > div:first-child + div {
+      left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;
     }
     ${ZHUANLAN_HEADER} > div:first-of-type > div:last-child {
       position:relative!important;left:auto!important;right:auto!important;top:auto!important;height:100%!important;width:auto!important;
